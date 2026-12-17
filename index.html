@@ -142,5 +142,12 @@ $("pauseBtn").onclick=async()=>{let d=(await get(rr())).val();if(!d||!["question
 $("extendBtn").onclick=async()=>{let d=(await get(rr())).val();if(!d||!["question","voting"].includes(d.status))return;let deadline=Math.max(Date.now(),d.deadline||Date.now())+10000;await update(rr(),{deadline});startClock(deadline);};
 $("skipBtn").onclick=async()=>{clearClock();let d=(await get(rr())).val();await update(rr(),{status:"revealed",pendingEliminations:{},skipped:true});};
 $("homeBtn").onclick=()=>{clearClock();if(unsub)unsub();show("home");};$("restartBtn").onclick=()=>location.reload();
-const params=new URLSearchParams(location.search);if(params.has("room"))$("roomInput").value=params.get("room");
+const params = new URLSearchParams(location.search);
+if (params.has("room")) {
+  $("roomInput").value = params.get("room");
+  const grid = document.querySelector("#home .grid");
+  const panels = grid.querySelectorAll(":scope > .panel");
+  panels[0].classList.add("hide");
+  grid.style.gridTemplateColumns = "1fr";
+}
 </script></body></html>
